@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Letter Through Time</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Serif+4&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f7e8ec, #e3f2fd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Source Serif 4", serif;
+      color: #333;
+    }
+
+    .card {
+      background: #fff;
+      max-width: 700px;
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 10px;
+    }
+
+    .date {
+      font-style: italic;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    #countdown {
+      font-size: 1.4em;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .lock {
+      font-size: 3em;
+      margin: 20px 0;
+    }
+
+    .letter {
+      text-align: left;
+      line-height: 1.7;
+      font-size: 1.05em;
+      margin-top: 30px;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.85em;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div id="locked">
+    <div class="lock">🔒</div>
+    <h1>This Letter Is Sealed</h1>
+    <p class="date">Written on February 14, 2024</p>
+    <p>Meant to be opened on February 14, 2026.</p>
+    <div id="countdown"></div>
+  </div>
+
+  <div id="unlocked" style="display:none;">
+    <h1>My Love,</h1>
+    <p class="date">Written on February 14, 2024</p>
+
+    <div class="letter">
+HI! THIS IS YOUR BABY FROM 2024 💗
+Writing you a message for the future.
+
+You’ll receive this on **February 14, 2026**—two years from now.
+So I really, really hope we’re still together by then 😉
+
+Tell me… where are we now?
+Are we happy?
+Are we closer to our dreams?
+
+I hope so. I hope *soooo* much.
+
+I hope we’re still together when you’re reading this. What gift did I get you? Do I already have money by then? Because right now… I’m broke HAHAHA 😭
+Did you get me anything? Do you still say your silly line, *“Sorry wala akong gift sa’yo,”* but still end up giving me one anyway?
+
+Today, we actually had a fight. I really thought you wouldn’t give me anything, but I was so surprised when I found out you left a gift here at the house. You’re so sweet talaga. Sana hindi ka magbago ha.
+
+Last year, you gave me a teddy bear and Toblerone. Did you know I even kept the chocolate box? I loooove hugging the teddy bear, though wala pa siyang name until now.
+
+This year, you gave me lavender perfume, M&M’s, and two stems of red roses. You even got Mommy roses too. You’re really the best. And you know what’s funny? I hate red roses and lavender scent—but because it’s from you, I learned to love them.
+
+I love youuuu.
+
+Happy Valentine’s Day 🤍
+Sana tayo pa diyan ha. Baka ikamatay ko ‘pag hindi HAHAHA. Sana hindi ka mapagod sa ugali ko, kahit minsan ang sungit-sungit ko. Sana mahalin mo pa rin ako kahit sa mga araw na sobrang gulo ng utak ko.
+
+Ikaw—mamahalin kita kahit mahirap. Pipiliin kita kahit anong mangyari. I love you so, so much. Sana huwag mo akong sukuan. Nasa debut ka ni Ate, so dapat nasa debut din kita. Bawal tayong maghiwalay ha.
+
+I don’t even know how to schedule an email on Gmail, so I made my own time capsule website instead—because I love you *that* much.
+
+I LOVE YOU ALWAYS 😚💗
+
+Love,
+**Your Baby Brielle**
+
+    </div>
+
+    <footer>
+      Opened on February 14, 2026
+    </footer>
+  </div>
+</div>
+
+<script>
+  const unlockDate = new Date("2026-02-14T00:00:00");
+  const locked = document.getElementById("locked");
+  const unlocked = document.getElementById("unlocked");
+  const countdownEl = document.getElementById("countdown");
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = unlockDate - now;
+
+    if (diff <= 0) {
+      locked.style.display = "none";
+      unlocked.style.display = "block";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+    countdownEl.textContent =
+      `${days} days, ${hours} hours, ${minutes} minutes remaining`;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
